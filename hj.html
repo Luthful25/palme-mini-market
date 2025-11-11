@@ -1,0 +1,60 @@
+/* Palme Mini Market - index.js */
+/* Simple and clean JS for index.html (Home Page) */
+
+/* ======== NAVIGATION TOGGLE ======== */
+const navToggle = document.querySelector(".nav-toggle");
+const navMenu = document.querySelector("nav ul");
+
+if (navToggle) {
+  navToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("open");
+    navToggle.setAttribute(
+      "aria-expanded",
+      navMenu.classList.contains("open")
+    );
+  });
+}
+
+/* ======== SMOOTH SCROLL FOR LINKS ======== */
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener("click", e => {
+    const target = document.querySelector(link.getAttribute("href"));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+});
+
+/* ======== HERO BUTTON WELCOME ALERT ======== */
+const heroBtn = document.querySelector(".hero .btn");
+if (heroBtn) {
+  heroBtn.addEventListener("click", () => {
+    alert("Welcome to Palme Mini Market! Browse our products and enjoy shopping.");
+  });
+}
+
+/* ======== AUTO YEAR IN FOOTER ======== */
+const yearSpan = document.getElementById("year");
+if (yearSpan) {
+  yearSpan.textContent = new Date().getFullYear();
+}
+
+/* ======== OPTIONAL SCROLL ANIMATION ======== */
+window.addEventListener("scroll", () => {
+  const features = document.querySelectorAll(".feature");
+  features.forEach(feature => {
+    const rect = feature.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 100) {
+      feature.style.opacity = 1;
+      feature.style.transform = "translateY(0)";
+    }
+  });
+});
+
+/* Initialize feature animations hidden */
+document.querySelectorAll(".feature").forEach(feature => {
+  feature.style.opacity = 0;
+  feature.style.transform = "translateY(40px)";
+  feature.style.transition = "all 0.6s ease";
+});

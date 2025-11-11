@@ -1,0 +1,43 @@
+<!-- FILE: cart.html -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cart — Palme Mini Market</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+<div class="container header-inner">
+<a href="index.html" class="brand">Palme Mini Market</a>
+<nav class="nav" aria-label="Main navigation">
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="cart.html" id="cart-link-5">Cart (<span id="cart-count-5">0</span>)</a>
+</nav>
+<button class="nav-toggle" aria-controls="nav" aria-expanded="false">Menu</button>
+</div>
+</header>
+
+
+<main class="container cart-page">
+<h1>Your Cart</h1>
+<div id="cart-contents"></div>
+<div id="cart-actions" class="cart-actions"></div>
+</main>
+
+
+<footer class="site-footer">
+<div class="container footer-inner">
+<p>&copy; Palme Mini Market</p>
+</div>
+</footer>
+
+
+<script src="data.js"></script>
+<script src="cart.js"></script>
+</body>
+</html>
